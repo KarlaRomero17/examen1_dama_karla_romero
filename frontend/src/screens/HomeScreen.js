@@ -28,7 +28,7 @@ const HomeScreen = () => {
             {/* Botón Lista de viajes */}
             <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('List')}>
                 <MaterialCommunityIcons name="map-marker" size={50} color="#005187" />
-                <Text style={styles.cardText}>Mis viajes</Text>
+                <Text style={styles.cardText}>Explorar</Text>
             </TouchableOpacity>
 
             {/* Botón Cerrar sesión */}

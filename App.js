@@ -8,25 +8,37 @@ import HomeScreen from './frontend/src/screens/HomeScreen';
 import ProfileScreen from './frontend/src/screens/ProfileScreen';
 import DataEntryScreen from './frontend/src/screens/DataEntryScreen';
 import ListScreen from './frontend/src/screens/ListScreen';
+import { useState } from 'react';
 
 
 const Stack = createNativeStackNavigator();
 const App = () => {
+  const [viajes, setViajes] = useState([]);
   return (
     <UserProvider>
       <NavigationContainer>
         <Stack.Navigator initialRouteName='Login'>
 
-          <Stack.Screen name ="Login" component={LoginScreen} />
+          <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
-          <Stack.Screen name="DataEntry" component={DataEntryScreen} />
-          <Stack.Screen name="List" component={ListScreen} />
+          <Stack.Screen name="DataEntry">
+          {props => (
+            <DataEntryScreen
+              {...props}
+              viajes={viajes}
+              setViajes={setViajes}
+            />
+          )}
+        </Stack.Screen>
+        <Stack.Screen name="List">
+          {props => <ListScreen {...props} viajes={viajes} />}
+        </Stack.Screen>
 
         </Stack.Navigator>
       </NavigationContainer>
     </UserProvider>
-    
+
   );
 }
 
