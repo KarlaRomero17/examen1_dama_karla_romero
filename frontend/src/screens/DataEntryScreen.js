@@ -4,7 +4,7 @@ import { View, Text, TextInput, Button, StyleSheet, Image, TouchableOpacity } fr
 const DataEntryScreen = () => {
     return(
         <View>
-            <Text>DataEntry Screen</Text>
+            <Text>DataEntry Screen, aqui planeo mi viaje</Text>
         </View>
     )
 }

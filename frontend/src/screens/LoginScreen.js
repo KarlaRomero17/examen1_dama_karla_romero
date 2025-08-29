@@ -1,104 +1,153 @@
 import React, { useContext, useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import {
+    View,
+    Text,
+    TextInput,
+    StyleSheet,
+    Image,
+    TouchableOpacity,
+    ImageBackground
+} from 'react-native';
 import { UserContext } from '../context/UserContext';
 import { useNavigation } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';  // iconos bonitos
 
 const LoginScreen = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    
-    const [isFocused1, setIsFocused1] = useState(false);
-    const [isFocused2, setIsFocused2] = useState(false);
     const { setUser } = useContext(UserContext);
     const navigation = useNavigation();
 
     const handleLogin = () => {
-        //si falta algun campo
-        if(!username || !password) {
+        if (!username || !password) {
             alert('Completa todos los campos');
             return;
         }
-
-        setUser({username});
-        //navegar a la pantalla de inicio
+        setUser({ username });
         navigation.navigate('Home');
-
     };
+
     return (
         <View style={styles.container}>
+            <Image
+                source={require('../../../assets/travel.png')}
+                style={styles.logo}
+            />
+            <Text style={styles.title}>Viaja con Nosotros</Text>
+            <Text style={styles.subtitle}>Explora el mundo sin límites</Text>
 
-            <Image source={require('../../../assets/icon.png')} style={styles.logo} />
-            <Text style={styles.title}>Iniciar Sesión</Text>
-            <TextInput
-                style={[styles.input, { borderWidth: isFocused1 ? 3 : 1 }]}
-                onChangeText={setUsername}
-                value={username}
-                placeholder="Nombre de usuario"
-                onFocus={() => setIsFocused1(true)}
-                onBlur={() => setIsFocused1(false)}
-            />
-            <TextInput
-                style={[styles.input, { borderWidth: isFocused2 ? 3 : 1 }]}
-                placeholder="Contraseña"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-                onFocus={() => setIsFocused2(true)}
-                onBlur={() => setIsFocused2(false)}
-            />
+            {/* Campo usuario */}
+            <View style={styles.inputContainer}>
+                <Ionicons name="person-outline" size={22} color="#005187" style={styles.icon} />
+                <TextInput
+                    style={styles.input}
+                    placeholder="Nombre de usuario"
+                    placeholderTextColor="#999"
+                    value={username}
+                    onChangeText={setUsername}
+                />
+            </View>
+
+            {/* Campo contraseña */}
+            <View style={styles.inputContainer}>
+                <Ionicons name="lock-closed-outline" size={22} color="#005187" style={styles.icon} />
+                <TextInput
+                    style={styles.input}
+                    placeholder="Contraseña"
+                    placeholderTextColor="#999"
+                    secureTextEntry
+                    value={password}
+                    onChangeText={setPassword}
+                />
+            </View>
+
             <TouchableOpacity style={styles.button} onPress={handleLogin}>
-                <Text style={styles.buttonText} >Ingresar</Text>
-
+                <Text style={styles.buttonText}>Ingresar</Text>
             </TouchableOpacity>
+
+            <Text style={styles.footerText}>
+                ¿Aún no tienes cuenta? <Text style={styles.link}>Regístrate</Text>
+            </Text>
         </View>
     );
 };
+
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 20,
-        paddingTop: 150,
-        backgroundColor: '#eaeeffff',
-    },
-    title: {
-
-        fontSize: 30,
-        marginBottom: 20,
-        textAlign: 'center',
-        fontWeight: 'bold',
-        color: '#005187',
-    },
-    input: {
-        height: 50,
-        borderColor: '#005187',
-        borderWidth: 1,
-        borderRadius: 10,
-        margin: 10,
-        padding: 10,
-        width: '100%',
-        fontSize: 18,
-        alignSelf: 'center',
+        backgroundColor: 'rgba(208, 219, 238, 0.8)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 25,
     },
     logo: {
         width: 120,
         height: 120,
-        borderRadius: 50,
-        alignSelf: 'center',
+        borderRadius: 60,
+        marginBottom: 20,
+        borderWidth: 3,
+        borderColor: '#fff',
+        shadowColor: '#000',
+        shadowOpacity: 0.3,
+        shadowRadius: 6,
+        elevation: 5,
+    },
+    title: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        color: '#005187',
+        marginBottom: 5,
+        textAlign: 'center',
+    },
+    subtitle: {
+        fontSize: 16,
+        color: '#444',
+        marginBottom: 30,
+        textAlign: 'center',
+    },
+    inputContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+        borderRadius: 12,
+        paddingHorizontal: 10,
+        marginBottom: 15,
+        borderWidth: 1,
+        borderColor: '#ddd',
+        width: '100%',
+    },
+    icon: {
+        marginRight: 8,
+    },
+    input: {
+        flex: 1,
+        height: 50,
+        fontSize: 16,
+        color: '#333',
     },
     button: {
-        width: '100%',
-        backgroundColor: '#005187',
-        borderRadius: 10,
-        height: 50,
-        justifyContent: 'center',
-        alignItems: 'center',
+        backgroundColor: '#ff914d',  // naranja cálido de viajes
+        borderRadius: 12,
+        paddingVertical: 14,
+        paddingHorizontal: 30,
         marginTop: 10,
-        alignSelf: 'center',
+        width: '100%',
+        alignItems: 'center',
     },
     buttonText: {
         color: '#fff',
         fontSize: 18,
         fontWeight: 'bold',
     },
+    footerText: {
+        marginTop: 20,
+        fontSize: 14,
+        color: '#333',
+    },
+    link: {
+        color: '#005187',
+        fontWeight: 'bold',
+    },
 });
+
 export default LoginScreen;
