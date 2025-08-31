@@ -22,7 +22,7 @@ const HomeScreen = () => {
             {/* Botón Gestión de viaje */}
             <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('DataEntry')}>
                 <MaterialCommunityIcons name="airplane" size={50} color="#005187" />
-                <Text style={styles.cardText}>Planear viaje</Text>
+                <Text style={styles.cardText}>Gestionar Destinos</Text>
             </TouchableOpacity>
 
             {/* Botón Lista de viajes */}

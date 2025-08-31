@@ -66,7 +66,7 @@ const LoginScreen = () => {
             </TouchableOpacity>
 
             <Text style={styles.footerText}>
-                ¿Aún no tienes cuenta? <Text style={styles.link}>Regístrate</Text>
+                ¿Aún no tienes cuenta? <Text style={styles.link} onPress={() => navigation.navigate('Register')}>Regístrate</Text>
             </Text>
         </View>
     );

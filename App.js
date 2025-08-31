@@ -9,11 +9,12 @@ import ProfileScreen from './frontend/src/screens/ProfileScreen';
 import DataEntryScreen from './frontend/src/screens/DataEntryScreen';
 import ListScreen from './frontend/src/screens/ListScreen';
 import { useState } from 'react';
+import RegisterScreen from './frontend/src/screens/RegisterScreen';
 
 
 const Stack = createNativeStackNavigator();
 const App = () => {
-  const [viajes, setViajes] = useState([]);
+    const [destinos, setDestinos] = useState([]);
   return (
     <UserProvider>
       <NavigationContainer>
@@ -26,14 +27,14 @@ const App = () => {
           {props => (
             <DataEntryScreen
               {...props}
-              viajes={viajes}
-              setViajes={setViajes}
+             destinos={destinos} setDestinos={setDestinos} 
             />
           )}
         </Stack.Screen>
         <Stack.Screen name="List">
-          {props => <ListScreen {...props} viajes={viajes} />}
+          {props => <ListScreen {...props} viajes={destinos} />}
         </Stack.Screen>
+         <Stack.Screen name="Register" component={RegisterScreen} />
 
         </Stack.Navigator>
       </NavigationContainer>
